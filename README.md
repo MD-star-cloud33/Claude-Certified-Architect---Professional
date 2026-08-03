@@ -23,3 +23,26 @@ Here is what thinking looks like in a response: one or more thinking content blo
     }
   ]
 }
+
+#### Effort Level 
+
+<img width="563" height="279" alt="image" src="https://github.com/user-attachments/assets/96a4cba1-9cfa-40ab-9daf-061ed42233f0" />
+
+
+client = anthropic.Anthropic()
+
+response = client.messages.create(
+    model="claude-opus-5",
+    max_tokens=4096,
+    messages=[
+        {
+            "role": "user",
+            "content": "Analyze the trade-offs between microservices and monolithic architectures",
+        }
+    ],
+    output_config={"effort": "medium"},
+)
+
+for block in response.content:
+    if block.type == "text":
+        print(block.text)
